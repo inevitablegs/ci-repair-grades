@@ -1,5 +1,8 @@
 """Student grade calculations for the results portal."""
 
+# (minimum score, letter), highest first
+GRADE_BOUNDARIES = [(90, "A"), (75, "B"), (60, "C"), (40, "D")]
+
 
 def average(scores):
     if not scores:
@@ -8,12 +11,17 @@ def average(scores):
 
 
 def letter_grade(score):
-    if score >= 90:
-        return "A"
-    if score >= 75:
-        return "B"
-    if score >= 60:
-        return "C"
-    if score >= 40:
-        return "D"
+    for boundary, letter in GRADE_BOUNDARIES:
+        if score > boundary:
+            return letter
     return "F"
+
+
+def class_topper(students):
+    """students maps a name to that student's list of scores."""
+    return max(students, key=lambda name: average(students[name]))
+
+
+def pass_rate(students, pass_mark=40):
+    passed = [name for name, scores in students.items() if average(scores) >= pass_mark]
+    return round(100 * len(passed) / len(students), 1)
